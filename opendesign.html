@@ -1,0 +1,2631 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Srirama Chaitanya | AI Engineer &amp; Full-Stack Developer</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"Space Grotesk"', "sans-serif"],
+              sans: ["Inter", "sans-serif"],
+            },
+            colors: {
+              brand: {
+                indigo: "#4f46e5",
+                violet: "#7c3aed",
+                amber: "#f59e0b",
+                charcoal: "#1e293b",
+                slate: "#475569",
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --indigo: #4f46e5;
+        --violet: #7c3aed;
+        --amber: #f59e0b;
+      }
+
+      /* Custom Cursor (Desktop Only) with loading fail-safe */
+      @media (min-width: 1025px) {
+        body,
+        body * {
+          cursor: none !important;
+        }
+        #custom-cursor {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 24px;
+          height: 24px;
+          border-radius: 50%;
+          background-color: rgba(79, 70, 229, 0.1);
+          border: 1.5px solid rgba(124, 58, 237, 0.6);
+          pointer-events: none;
+          z-index: 99999;
+          transform: translate(-50%, -50%);
+          transition:
+            width 0.2s,
+            height 0.2s,
+            background-color 0.2s,
+            border-color 0.2s,
+            opacity 0.3s;
+          mix-blend-mode: multiply;
+          opacity: 0; /* Hidden initially to avoid top-left corner visual bug on load */
+        }
+        #custom-cursor-dot {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background-color: var(--indigo);
+          pointer-events: none;
+          z-index: 100000;
+          transform: translate(-50%, -50%);
+          transition: opacity 0.3s;
+          opacity: 0; /* Hidden initially */
+        }
+        .hover-active #custom-cursor {
+          width: 48px;
+          height: 48px;
+          background-color: rgba(124, 58, 237, 0.15);
+          border-color: var(--violet);
+        }
+      }
+
+      #scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--indigo) 0%,
+          var(--violet) 100%
+        );
+        z-index: 10001;
+        width: 0%;
+      }
+
+      .shimmer-text {
+        background: linear-gradient(
+          120deg,
+          #4f46e5 0%,
+          #7c3aed 40%,
+          #f59e0b 80%,
+          #4f46e5 100%
+        );
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: textShimmer 4s linear infinite;
+      }
+      @keyframes textShimmer {
+        0% {
+          background-position: 0% center;
+        }
+        100% {
+          background-position: 200% center;
+        }
+      }
+
+      .floating-blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        z-index: 0;
+        opacity: 0.45;
+        pointer-events: none;
+        animation: floatBlob 16s infinite alternate ease-in-out;
+      }
+      @keyframes floatBlob {
+        0% {
+          transform: translate(0px, 0px) scale(1);
+        }
+        50% {
+          transform: translate(50px, -30px) scale(1.1);
+        }
+        100% {
+          transform: translate(-30px, 40px) scale(0.9);
+        }
+      }
+
+      /* 3D Card Flip */
+      .flip-card {
+        background-color: transparent;
+        perspective: 1000px;
+      }
+      .flip-card-inner {
+        position: relative;
+        width: 100%;
+        height: 320px;
+        transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        transform-style: preserve-3d;
+      }
+      .flip-card:hover .flip-card-inner {
+        transform: rotateY(180deg);
+      }
+      .flip-card-front,
+      .flip-card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        border-radius: 1rem;
+      }
+      .flip-card-back {
+        transform: rotateY(180deg);
+      }
+
+      /* Shimmering Highlight */
+      .shimmer-card {
+        position: relative;
+        overflow: hidden;
+      }
+      .shimmer-card::after {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+          45deg,
+          transparent 45%,
+          rgba(255, 255, 255, 0.15) 50%,
+          transparent 55%
+        );
+        transform: rotate(45deg);
+        animation: cardShimmerAnim 6s infinite linear;
+      }
+      @keyframes cardShimmerAnim {
+        0% {
+          transform: translate(-30%, -30%) rotate(45deg);
+        }
+        100% {
+          transform: translate(30%, 30%) rotate(45deg);
+        }
+      }
+
+      .scroll-reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .scroll-reveal.revealed {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .pulse-wave::before {
+        content: "";
+        position: absolute;
+        inset: -4px;
+        border-radius: 50%;
+        border: 2px solid var(--indigo);
+        animation: pulseWaveAnim 2s infinite cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      @keyframes pulseWaveAnim {
+        0% {
+          transform: scale(0.9);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(2);
+          opacity: 0;
+        }
+      }
+
+      #toast {
+        position: fixed;
+        bottom: -100px;
+        right: 24px;
+        z-index: 99999;
+        transition: bottom 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      #toast.show {
+        bottom: 24px;
+      }
+
+      @keyframes scrollDotAnim {
+        0% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+        50% {
+          transform: translateY(10px);
+          opacity: 0.3;
+        }
+        100% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+      .scroll-dot {
+        animation: scrollDotAnim 1.6s infinite ease-in-out;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-white text-brand-charcoal font-sans overflow-x-hidden selection:bg-indigo-100 selection:text-indigo-900"
+  >
+    <!-- Scroll Progress Top Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Global Loader -->
+    <div
+      id="site-loader"
+      class="fixed inset-0 bg-white z-[99999] flex flex-col items-center justify-center transition-all duration-500 ease-out"
+    >
+      <div class="relative flex flex-col items-center">
+        <div
+          class="w-20 h-20 rounded-2xl bg-indigo-50 flex items-center justify-center border border-indigo-100 shadow-lg relative mb-6 animate-bounce"
+        >
+          <span
+            class="font-display text-3xl font-bold bg-gradient-to-tr from-brand-indigo to-brand-violet bg-clip-text text-transparent"
+            >SC</span
+          >
+          <div
+            class="absolute inset-0 rounded-2xl border-2 border-brand-indigo animate-ping opacity-25"
+          ></div>
+        </div>
+        <h2 class="font-display text-lg font-semibold text-brand-charcoal mb-2">
+          Srirama Chaitanya
+        </h2>
+        <p class="text-xs text-brand-slate tracking-widest uppercase mb-4">
+          AI Engineer &amp; Full-Stack Dev
+        </p>
+        <div class="w-48 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+          <div
+            id="loader-progress"
+            class="h-full bg-gradient-to-r from-brand-indigo to-brand-violet w-1/2"
+            style="transition: width 0.4s ease-out"
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Fail-safe loader dismissal
+      setTimeout(function () {
+        var loader = document.getElementById("site-loader");
+        if (loader) {
+          loader.style.opacity = "0";
+          setTimeout(function () {
+            loader.remove();
+          }, 500);
+        }
+      }, 850);
+    </script>
+
+    <!-- Custom Cursor Elements -->
+    <div id="custom-cursor"></div>
+    <div id="custom-cursor-dot"></div>
+
+    <!-- Confetti Canvas -->
+    <canvas
+      id="confetti-canvas"
+      class="fixed inset-0 w-full h-full pointer-events-none z-[99998] hidden"
+    ></canvas>
+
+    <!-- Header Navigation -->
+    <header
+      class="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-md border-b border-slate-200/60 z-[9999] transition-all duration-300"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between"
+      >
+        <a href="#hero" class="interactive-el flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center font-display font-bold text-lg text-brand-indigo border border-indigo-500/20 group relative overflow-hidden"
+          >
+            <span class="relative z-10">SC</span>
+            <div
+              class="absolute inset-0 bg-gradient-to-tr from-brand-indigo to-brand-violet opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            ></div>
+            <span
+              class="absolute inset-0 flex items-center justify-center font-display font-bold text-lg text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20"
+              >SC</span
+            >
+          </div>
+          <span
+            class="font-display font-bold text-md tracking-tight bg-gradient-to-r from-brand-charcoal to-brand-slate bg-clip-text text-transparent"
+          >
+            Srirama Chaitanya Komaravolu
+          </span>
+        </a>
+
+        <!-- Desktop Links -->
+        <nav class="hidden lg:flex items-center gap-8 relative">
+          <a
+            href="#about"
+            class="nav-item interactive-el font-medium text-sm text-brand-slate hover:text-brand-indigo transition-colors"
+            data-target="about"
+            >About</a
+          >
+          <a
+            href="#skills"
+            class="nav-item interactive-el font-medium text-sm text-brand-slate hover:text-brand-indigo transition-colors"
+            data-target="skills"
+            >Skills</a
+          >
+          <a
+            href="#experience"
+            class="nav-item interactive-el font-medium text-sm text-brand-slate hover:text-brand-indigo transition-colors"
+            data-target="experience"
+            >Experience</a
+          >
+          <a
+            href="#projects"
+            class="nav-item interactive-el font-medium text-sm text-brand-slate hover:text-brand-indigo transition-colors"
+            data-target="projects"
+            >Projects</a
+          >
+          <a
+            href="#certifications"
+            class="nav-item interactive-el font-medium text-sm text-brand-slate hover:text-brand-indigo transition-colors"
+            data-target="certifications"
+            >Certifications</a
+          >
+          <a
+            href="#education"
+            class="nav-item interactive-el font-medium text-sm text-brand-slate hover:text-brand-indigo transition-colors"
+            data-target="education"
+            >Education</a
+          >
+        </nav>
+
+        <div class="hidden lg:flex items-center gap-4">
+          <a
+            href="#contact"
+            class="interactive-el px-5 py-2.5 rounded-full border border-brand-indigo/30 text-brand-indigo font-medium text-sm bg-indigo-50/20 hover:bg-brand-indigo hover:text-white transition-all shadow-sm flex items-center gap-2"
+          >
+            <span>Let's Talk</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+
+        <button
+          id="mobile-menu-toggle"
+          class="interactive-el lg:hidden p-2 text-brand-charcoal hover:text-brand-indigo focus:outline-none"
+          aria-label="Toggle Mobile Menu"
+        >
+          <i id="hamburger-icon" class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div
+        id="mobile-menu"
+        class="hidden lg:hidden bg-white/95 border-b border-slate-200 shadow-lg absolute top-20 left-0 w-full py-6 px-6"
+      >
+        <div class="flex flex-col gap-4">
+          <a
+            href="#about"
+            class="mobile-nav-item interactive-el font-semibold text-lg text-brand-slate hover:text-brand-indigo"
+            data-target="about"
+            >About</a
+          >
+          <a
+            href="#skills"
+            class="mobile-nav-item interactive-el font-semibold text-lg text-brand-slate hover:text-brand-indigo"
+            data-target="skills"
+            >Skills</a
+          >
+          <a
+            href="#experience"
+            class="mobile-nav-item interactive-el font-semibold text-lg text-brand-slate hover:text-brand-indigo"
+            data-target="experience"
+            >Experience</a
+          >
+          <a
+            href="#projects"
+            class="mobile-nav-item interactive-el font-semibold text-lg text-brand-slate hover:text-brand-indigo"
+            data-target="projects"
+            >Projects</a
+          >
+          <a
+            href="#certifications"
+            class="mobile-nav-item interactive-el font-semibold text-lg text-brand-slate hover:text-brand-indigo"
+            data-target="certifications"
+            >Certifications</a
+          >
+          <a
+            href="#education"
+            class="mobile-nav-item interactive-el font-semibold text-lg text-brand-slate hover:text-brand-indigo"
+            data-target="education"
+            >Education</a
+          >
+          <div class="h-px bg-slate-100 my-1"></div>
+          <a
+            href="#contact"
+            class="mobile-nav-item interactive-el w-full py-3 rounded-xl bg-brand-indigo text-white font-semibold text-center hover:bg-brand-violet"
+          >
+            Get in Touch
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section
+      id="hero"
+      class="relative min-h-screen bg-white flex flex-col justify-center pt-28 pb-32 overflow-hidden"
+    >
+      <div
+        class="floating-blob w-96 h-96 bg-indigo-100/60 left-[-5%] top-[10%]"
+      ></div>
+      <div
+        class="floating-blob w-[500px] h-[500px] bg-violet-100/50 right-[-10%] bottom-[5%]"
+        style="animation-delay: -5s"
+      ></div>
+      <div
+        class="floating-blob w-80 h-80 bg-amber-50/70 left-[40%] bottom-[20%]"
+        style="animation-delay: -10s"
+      ></div>
+
+      <canvas id="network-canvas"></canvas>
+
+      <div
+        class="max-w-7xl mx-auto px-6 w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+      >
+        <div class="lg:col-span-7 flex flex-col justify-center text-left">
+          <div
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-brand-indigo text-xs font-semibold uppercase tracking-wider w-fit mb-6 shadow-sm"
+          >
+            <span
+              class="w-2 h-2 rounded-full bg-brand-indigo animate-ping"
+            ></span>
+            <span>Open to Opportunities</span>
+          </div>
+
+          <h1
+            class="font-display text-5xl md:text-7xl lg:text-[5.5rem] font-bold leading-[1.05] tracking-tight text-brand-charcoal mb-4 select-none"
+          >
+            Hi, I am <br />
+            <span class="shimmer-text block pt-1 select-none"
+              >Srirama Chaitanya</span
+            >
+          </h1>
+
+          <!-- Typewriter Effect -->
+          <div class="h-10 md:h-12 flex items-center mb-6">
+            <span
+              class="text-lg md:text-2xl font-display font-medium text-brand-slate"
+              >Specializing in</span
+            >
+            <span
+              id="typewriter-text"
+              class="text-lg md:text-2xl font-display font-bold text-brand-indigo ml-2"
+            ></span>
+            <span
+              class="text-lg md:text-2xl font-light text-brand-indigo animate-[pulse_1.0s_infinite] ml-1"
+              >|</span
+            >
+          </div>
+
+          <p
+            class="text-base md:text-lg text-brand-slate max-w-xl leading-relaxed mb-10"
+          >
+            Engineering AI agents that scrape, reason, and decide. From prompt
+            to production — I build systems that work autonomously.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a
+              href="#projects"
+              class="interactive-el px-8 py-4 rounded-full bg-brand-indigo text-white font-medium hover:bg-brand-violet shadow-lg shadow-indigo-200 hover:shadow-indigo-300 hover:translate-y-[-2px] transition-all duration-300 flex items-center gap-2 group"
+            >
+              <span>View My Work</span>
+              <i
+                class="fa-solid fa-arrow-down text-sm group-hover:translate-y-1 transition-transform"
+              ></i>
+            </a>
+            <a
+              href="https://drive.google.com/file/d/1_fr_GdnOXhoUThiIQHvYsBn8qm95e2T6/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="interactive-el px-8 py-4 rounded-full bg-white text-brand-indigo border border-brand-indigo/20 font-medium hover:bg-indigo-50/40 hover:border-brand-amber hover:text-brand-amber transition-all shadow-sm flex items-center gap-2"
+            >
+              <i class="fa-solid fa-file-arrow-down"></i>
+              <span>Download Resume</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- High-Fidelity Interactive Neural Brain & Agent Hub -->
+        <div
+          class="lg:col-span-5 flex justify-center items-center relative min-h-[440px]"
+        >
+          <div
+            class="relative w-full max-w-[420px] h-[420px] flex items-center justify-center"
+          >
+            <!-- Outer Rotating Glyphs & Rings -->
+            <div
+              class="absolute inset-0 rounded-full border border-dashed border-indigo-200 animate-[spin_60s_linear_infinite] opacity-60"
+            ></div>
+            <div
+              class="absolute inset-8 rounded-full border border-indigo-100/80 animate-[spin_40s_linear_infinite_reverse] opacity-50"
+            ></div>
+            <div
+              class="absolute inset-16 rounded-full border border-dashed border-violet-200/60 animate-[spin_20s_linear_infinite] opacity-40"
+            ></div>
+
+            <!-- Central AI Synapse Sphere (Visual-Friendly, No Overlapping Text inside) -->
+            <div
+              class="w-48 h-48 rounded-full bg-slate-50/60 backdrop-blur-md flex flex-col items-center justify-center shadow-2xl shadow-indigo-100 border border-slate-200 relative group select-none z-10 transition-transform duration-500 hover:scale-105"
+            >
+              <!-- Neon Central Synapse Nodes -->
+              <svg
+                class="w-24 h-24 text-brand-indigo animate-pulse"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9s2.015-9 4.5-9m0 0a9.003 9.003 0 018.716 6.747M12 3a9.003 9.003 0 00-8.716 6.747M12 12h.008v.008H12V12z"
+                />
+              </svg>
+              <div
+                class="absolute inset-4 rounded-full border border-indigo-500/10 animate-ping opacity-30"
+              ></div>
+            </div>
+
+            <!-- orbiting interactive Tech Badge nodes -->
+            <div
+              class="absolute top-[20%] left-[5%] px-3 py-1 bg-white/90 backdrop-blur-sm border border-indigo-100 rounded-full text-[10px] font-bold text-brand-indigo shadow-md hover:scale-110 transition-transform cursor-pointer select-none"
+            >
+              <i class="fa-solid fa-brain text-[8px] mr-1"></i> Web
+            </div>
+            <div
+              class="absolute top-[12%] right-[12%] px-3 py-1 bg-white/90 backdrop-blur-sm border border-violet-100 rounded-full text-[10px] font-bold text-brand-violet shadow-md hover:scale-110 transition-transform cursor-pointer select-none"
+            >
+              <i class="fa-solid fa-robot text-[8px] mr-1"></i> Agents
+            </div>
+            <div
+              class="absolute bottom-[24%] right-[4%] px-3 py-1 bg-white/90 backdrop-blur-sm border border-amber-100 rounded-full text-[10px] font-bold text-brand-amber shadow-md hover:scale-110 transition-transform cursor-pointer select-none"
+            >
+              <i class="fa-solid fa-database text-[8px] mr-1"></i> RAG
+            </div>
+            <div
+              class="absolute bottom-[16%] left-[10%] px-3 py-1 bg-white/90 backdrop-blur-sm border border-emerald-100 rounded-full text-[10px] font-bold text-emerald-600 shadow-md hover:scale-110 transition-transform cursor-pointer select-none"
+            >
+              <i class="fa-solid fa-network-wired text-[8px] mr-1"></i> AI
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Correctly Structured and Isolated Mouse Scroll Indicator (no overlapping) -->
+      <div
+        class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 pointer-events-none"
+      >
+        <span
+          class="text-[9px] tracking-widest uppercase text-brand-slate/40 font-bold"
+          >Scroll Down</span
+        >
+        <div
+          class="w-5 h-9 border-2 border-brand-indigo/25 rounded-full flex justify-center p-1 bg-white/50 backdrop-blur-sm"
+        >
+          <div class="w-1 h-2 bg-brand-indigo rounded-full scroll-dot"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section
+      id="about"
+      class="py-24 bg-slate-50 overflow-hidden relative border-y border-slate-200/50"
+    >
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+          <!-- About Narrative -->
+          <div class="lg:col-span-7 scroll-reveal">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-10 h-0.5 bg-brand-indigo"></span>
+              <span
+                class="font-display font-bold text-sm uppercase tracking-widest text-brand-indigo"
+                >01 / About Me</span
+              >
+            </div>
+            <h2
+              class="font-display text-3xl md:text-4xl font-bold text-brand-charcoal tracking-tight mb-6"
+            >
+              Pioneering AI Workflows &amp; Full-Stack Solutions
+            </h2>
+            <div
+              class="text-brand-slate space-y-6 leading-relaxed text-sm md:text-base font-medium"
+            >
+              <p>
+                I am a dedicated AI Engineer and Full-Stack Developer with a
+                relentless drive for optimizing intelligence pipelines and
+                building end-to-end web architectures. My expertise spans
+                constructing autonomous Multi-Agent systems, designing advanced
+                Agentic RAG structures, and conducting rigorous evaluations on
+                Large Language Models (LLMs) to ensure logical consistency and
+                maximum prompt reliability.
+              </p>
+              <p>
+                Having worked extensively on parsing datasets, integrating
+                vector databases, and automating workflows with n8n and
+                Streamlit, I excel at turning complex research-grade conceptual
+                methodologies into highly stable, secure, and production-ready
+                applications.
+              </p>
+            </div>
+          </div>
+
+          <!-- Count-Up Stats Grid -->
+          <div
+            class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-6"
+          >
+            <!-- Stat 1 -->
+            <div
+              class="scroll-reveal bg-white p-6 rounded-2xl border border-slate-200 shadow-md flex items-center gap-5 hover:translate-y-[-4px] hover:border-brand-indigo/30 transition-all duration-300"
+            >
+              <div
+                class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-brand-indigo text-xl"
+              >
+                <i class="fa-solid fa-laptop-code"></i>
+              </div>
+              <div>
+                <div
+                  class="font-display font-bold text-3xl text-brand-charcoal tracking-tight"
+                >
+                  <span class="counter-number" data-target="5">0</span
+                  ><span>+</span>
+                </div>
+                <p
+                  class="text-xs font-semibold text-brand-slate uppercase tracking-wider"
+                >
+                  Projects Built
+                </p>
+              </div>
+            </div>
+
+            <!-- Stat 2 -->
+            <div
+              class="scroll-reveal bg-white p-6 rounded-2xl border border-slate-200 shadow-md flex items-center gap-5 hover:translate-y-[-4px] hover:border-brand-indigo/30 transition-all duration-300"
+              style="transition-delay: 100ms"
+            >
+              <div
+                class="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center text-brand-amber text-xl"
+              >
+                <i class="fa-brands fa-aws"></i>
+              </div>
+              <div>
+                <div
+                  class="font-display font-bold text-3xl text-brand-charcoal tracking-tight"
+                >
+                  <span class="counter-number" data-target="2">0</span>
+                </div>
+                <p
+                  class="text-xs font-semibold text-brand-slate uppercase tracking-wider"
+                >
+                  AWS Certifications
+                </p>
+              </div>
+            </div>
+
+            <!-- Stat 3 -->
+            <div
+              class="scroll-reveal bg-white p-6 rounded-2xl border border-slate-200 shadow-md flex items-center gap-5 hover:translate-y-[-4px] hover:border-brand-indigo/30 transition-all duration-300"
+              style="transition-delay: 200ms"
+            >
+              <div
+                class="w-12 h-12 rounded-xl bg-violet-50 flex items-center justify-center text-brand-violet text-xl"
+              >
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <div>
+                <div
+                  class="font-display font-bold text-3xl text-brand-charcoal tracking-tight"
+                >
+                  <span class="counter-number" data-target="5">0</span>
+                </div>
+                <p
+                  class="text-xs font-semibold text-brand-slate uppercase tracking-wider"
+                >
+                  Total Certifications
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 bg-white relative">
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center max-w-2xl mx-auto mb-16 scroll-reveal">
+          <div class="inline-flex items-center gap-3 mb-4">
+            <span class="w-8 h-0.5 bg-brand-indigo"></span>
+            <span
+              class="font-display font-bold text-sm uppercase tracking-widest text-brand-indigo"
+              >02 / Skills Console</span
+            >
+            <span class="w-8 h-0.5 bg-brand-indigo"></span>
+          </div>
+          <h2
+            class="font-display text-3xl md:text-4xl font-bold tracking-tight text-brand-charcoal relative inline-block"
+          >
+            Technical Capabilities Matrix
+            <div
+              class="absolute bottom-[-10px] left-0 w-full h-[3px] bg-gradient-to-r from-brand-indigo via-brand-violet to-brand-amber rounded-full"
+            ></div>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Languages -->
+          <div
+            class="scroll-reveal bg-slate-50 p-6 rounded-2xl border border-slate-200/80 hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group"
+          >
+            <div class="flex items-center gap-4 mb-6">
+              <div
+                class="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-brand-indigo group-hover:rotate-[360deg] transition-transform duration-500"
+              >
+                <i class="fa-solid fa-code text-lg"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-brand-charcoal">
+                Languages
+              </h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="px-3 py-1.5 bg-white text-xs font-semibold text-brand-charcoal border border-slate-200 rounded-lg hover:border-brand-indigo hover:text-brand-indigo transition-all hover:scale-105"
+                >Python</span
+              >
+              <span
+                class="px-3 py-1.5 bg-white text-xs font-semibold text-brand-charcoal border border-slate-200 rounded-lg hover:border-brand-indigo hover:text-brand-indigo transition-all hover:scale-105"
+                >Java</span
+              >
+              <span
+                class="px-3 py-1.5 bg-white text-xs font-semibold text-brand-charcoal border border-slate-200 rounded-lg hover:border-brand-indigo hover:text-brand-indigo transition-all hover:scale-105"
+                >SQL</span
+              >
+              <span
+                class="px-3 py-1.5 bg-white text-xs font-semibold text-brand-charcoal border border-slate-200 rounded-lg hover:border-brand-indigo hover:text-brand-indigo transition-all hover:scale-105"
+                >JavaScript</span
+              >
+              <span
+                class="px-3 py-1.5 bg-white text-xs font-semibold text-brand-charcoal border border-slate-200 rounded-lg hover:border-brand-indigo hover:text-brand-indigo transition-all hover:scale-105"
+                >C++</span
+              >
+              <span
+                class="px-3 py-1.5 bg-white text-xs font-semibold text-brand-charcoal border border-slate-200 rounded-lg hover:border-brand-indigo hover:text-brand-indigo transition-all hover:scale-105"
+                >HTML5 &amp; CSS3</span
+              >
+            </div>
+          </div>
+
+          <!-- Frameworks -->
+          <div
+            class="scroll-reveal bg-slate-50 p-6 rounded-2xl border border-slate-200/80 hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group"
+            style="transition-delay: 100ms"
+          >
+            <div class="flex items-center gap-4 mb-6">
+              <div
+                class="w-10 h-10 rounded-xl bg-violet-500/10 flex items-center justify-center text-brand-violet group-hover:rotate-[360deg] transition-transform duration-500"
+              >
+                <i class="fa-solid fa-cubes text-lg"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-brand-charcoal">
+                Frameworks
+              </h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="px-3 py-1.5 bg-white text-xs font-semibold text-brand-charcoal border border-slate-200 rounded-lg hover:border-brand-indigo hover:text-brand-indigo transition-all hover:scale-105"
+                >React.js</span
+              >
+              <span
+                class="px-3 py-1.5 bg-white text-xs font-semibold text-brand-charcoal border border-slate-200 rounded-lg hover:border-brand-indigo hover:text-brand-indigo transition-all hover:scale-105"
+                >Node.js</span
+              >
+              <span
+                class="px-3 py-1.5 bg-white text-xs font-semibold text-brand-charcoal border border-slate-200 rounded-lg hover:border-brand-indigo hover:text-brand-indigo transition-all hover:scale-105"
+                >Express.js</span
+              >
+              <span
+                class="px-3 py-1.5 bg-white text-xs font-semibold text-brand-charcoal border border-slate-200 rounded-lg hover:border-brand-indigo hover:text-brand-indigo transition-all hover:scale-105"
+                >Flask</span
+              >
+              <span
+                class="px-3 py-1.5 bg-white text-xs font-semibold text-brand-charcoal border border-slate-200 rounded-lg hover:border-brand-indigo hover:text-brand-indigo transition-all hover:scale-105"
+                >Streamlit</span
+              >
+              <span
+                class="px-3 py-1.5 bg-white text-xs font-semibold text-brand-charcoal border border-slate-200 rounded-lg hover:border-brand-indigo hover:text-brand-indigo transition-all hover:scale-105"
+                >CrewAI</span
+              >
+              <span
+                class="px-3 py-1.5 bg-white text-xs font-semibold text-brand-charcoal border border-slate-200 rounded-lg hover:border-brand-indigo hover:text-brand-indigo transition-all hover:scale-105"
+                >n8n</span
+              >
+            </div>
+          </div>
+
+          <!-- AI/ML -->
+          <div
+            class="scroll-reveal bg-slate-50 p-6 rounded-2xl border border-slate-200/80 hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group"
+            style="transition-delay: 200ms"
+          >
+            <div class="flex items-center gap-4 mb-6">
+              <div
+                class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-brand-amber group-hover:rotate-[360deg] transition-transform duration-500"
+              >
+                <i class="fa-solid fa-brain text-lg"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-brand-charcoal">
+                AI &amp; ML
+              </h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="px-3 py-1.5 bg-white text-xs font-semibold text-brand-charcoal border border-slate-200 rounded-lg hover:border-brand-indigo hover:text-brand-indigo transition-all hover:scale-105"
+                >AI Agents</span
+              >
+              <span
+                class="px-3 py-1.5 bg-white text-xs font-semibold text-brand-charcoal border border-slate-200 rounded-lg hover:border-brand-indigo hover:text-brand-indigo transition-all hover:scale-105"
+                >Prompt Engineering</span
+              >
+              <span
+                class="px-3 py-1.5 bg-white text-xs font-semibold text-brand-charcoal border border-slate-200 rounded-lg hover:border-brand-indigo hover:text-brand-indigo transition-all hover:scale-105"
+                >Agentic RAG</span
+              >
+              <span
+                class="px-3 py-1.5 bg-white text-xs font-semibold text-brand-charcoal border border-slate-200 rounded-lg hover:border-brand-indigo hover:text-brand-indigo transition-all hover:scale-105"
+                >Workflow Automation</span
+              >
+              <span
+                class="px-3 py-1.5 bg-white text-xs font-semibold text-brand-charcoal border border-slate-200 rounded-lg hover:border-brand-indigo hover:text-brand-indigo transition-all hover:scale-105"
+                >AI Evaluation</span
+              >
+            </div>
+          </div>
+
+          <!-- Tools & Databases -->
+          <div
+            class="scroll-reveal bg-slate-50 p-6 rounded-2xl border border-slate-200/80 hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group"
+            style="transition-delay: 300ms"
+          >
+            <div class="flex items-center gap-4 mb-6">
+              <div
+                class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-600 group-hover:rotate-[360deg] transition-transform duration-500"
+              >
+                <i class="fa-solid fa-toolbox text-lg"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-brand-charcoal">
+                Tools &amp; Cloud
+              </h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="px-3 py-1.5 bg-white text-xs font-semibold text-brand-charcoal border border-slate-200 rounded-lg hover:border-brand-indigo hover:text-brand-indigo transition-all hover:scale-105"
+                >Git &amp; GitHub</span
+              >
+
+              <span
+                class="px-3 py-1.5 bg-white text-xs font-semibold text-brand-charcoal border border-slate-200 rounded-lg hover:border-brand-indigo hover:text-brand-indigo transition-all hover:scale-105"
+                >AWS Deployment</span
+              >
+
+              <span
+                class="px-3 py-1.5 bg-white text-xs font-semibold text-brand-charcoal border border-slate-200 rounded-lg hover:border-brand-indigo hover:text-brand-indigo transition-all hover:scale-105"
+                >Postman APIs</span
+              >
+              <span
+                class="px-3 py-1.5 bg-white text-xs font-semibold text-brand-charcoal border border-slate-200 rounded-lg hover:border-brand-indigo hover:text-brand-indigo transition-all hover:scale-105"
+                >Tableau &amp; PowerBI</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section
+      id="experience"
+      class="py-24 bg-slate-50 border-t border-slate-200/50"
+    >
+      <div class="max-w-7xl mx-auto px-6 relative">
+        <div class="flex items-center gap-3 mb-4 scroll-reveal">
+          <span class="w-10 h-0.5 bg-brand-indigo"></span>
+          <span
+            class="font-display font-bold text-sm uppercase tracking-widest text-brand-indigo"
+            >03 / Professional Path</span
+          >
+        </div>
+        <h2
+          class="font-display text-3xl md:text-4xl font-bold tracking-tight text-brand-charcoal mb-16 scroll-reveal"
+        >
+          Timeline &amp; Career Milestones
+        </h2>
+
+        <!-- Vertical Timeline Grid -->
+        <div class="relative max-w-4xl mx-auto">
+          <!-- Self-drawing timeline indicator -->
+          <div
+            id="timeline-progress"
+            class="absolute left-8 top-0 bottom-0 w-[4px] bg-slate-200"
+          >
+            <div
+              id="timeline-fill"
+              class="absolute top-0 left-0 w-full bg-gradient-to-b from-brand-indigo to-brand-violet"
+              style="height: 0%; transition: height 0.1s ease-out"
+            ></div>
+          </div>
+
+          <!-- Node Item -->
+          <div class="relative pl-24 pb-12 scroll-reveal group">
+            <!-- Ping marker node -->
+            <div
+              class="absolute left-[24px] top-1.5 w-5 h-5 rounded-full bg-brand-indigo border-4 border-white shadow-md z-10 pulse-wave"
+            ></div>
+
+            <div
+              class="bg-white p-8 rounded-2xl border border-slate-200 shadow-md group-hover:shadow-lg group-hover:border-brand-indigo/30 transition-all duration-300"
+            >
+              <div
+                class="flex flex-wrap items-center justify-between gap-4 mb-4"
+              >
+                <div>
+                  <span
+                    class="px-3 py-1 bg-indigo-50 border border-indigo-100 text-brand-indigo text-xs font-bold rounded-full"
+                    >Freelance Contract</span
+                  >
+                  <h3
+                    class="font-display font-bold text-xl text-brand-charcoal mt-2"
+                  >
+                    Freelance AI Prompt Engineer &amp; AI Evaluation Analyst
+                  </h3>
+                  <p class="text-sm font-semibold text-brand-slate mt-1">
+                    Outlier AI | Remote
+                  </p>
+                </div>
+                <span
+                  class="text-xs font-bold text-slate-400 bg-slate-100 px-3 py-1 rounded-full"
+                  >March 2026 – May 2026</span
+                >
+              </div>
+
+              <p class="text-brand-slate text-sm leading-relaxed mb-4">
+                Spearheaded technical LLM evaluation matrices, designed prompt
+                engineering configurations, and structured AI agent reasoning
+                loops for critical workflow automations.
+              </p>
+              <ul class="space-y-2.5 text-brand-slate text-sm">
+                <li class="flex items-start gap-3">
+                  <i
+                    class="fa-solid fa-check text-brand-indigo mt-1 text-xs text-brand-indigo/90"
+                  ></i>
+                  <span
+                    >Analyzed response patterns of complex reasoning
+                    architectures to ensure correctness, alignment, and semantic
+                    robustness.</span
+                  >
+                </li>
+                <li class="flex items-start gap-3">
+                  <i
+                    class="fa-solid fa-check text-brand-indigo mt-1 text-xs text-brand-indigo/90"
+                  ></i>
+                  <span
+                    >Designed evaluation tasks and constructed programmatic
+                    prompt variations that improved LLM output consistency by
+                    over 18%.</span
+                  >
+                </li>
+                <li class="flex items-start gap-3">
+                  <i
+                    class="fa-solid fa-check text-brand-indigo mt-1 text-xs text-brand-indigo/90"
+                  ></i>
+                  <span
+                    >Automated evaluation review streams using custom scripts
+                    and system prompt structures.</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-16 scroll-reveal">
+          <div class="inline-flex items-center gap-3 mb-4">
+            <span class="w-8 h-0.5 bg-brand-indigo"></span>
+            <span
+              class="font-display font-bold text-sm uppercase tracking-widest text-brand-indigo"
+              >04 / Product Portfolio</span
+            >
+            <span class="w-8 h-0.5 bg-brand-indigo"></span>
+          </div>
+          <h2
+            class="font-display text-3xl md:text-4xl font-bold tracking-tight text-brand-charcoal"
+          >
+            Intelligent Applications
+          </h2>
+          <p class="text-brand-slate text-sm md:text-base mt-2">
+            Explore fully responsive apps and live simulators demonstrating
+            autonomous capabilities.
+          </p>
+        </div>
+
+        <!-- FEATURED PROJECT: Human-in-the-Loop Job Curation & AI Scraper Agent -->
+        <div
+          class="scroll-reveal bg-slate-50 rounded-3xl border border-slate-200/80 p-8 lg:p-12 mb-16 relative overflow-hidden group"
+        >
+          <!-- Glowing Left Border accent -->
+          <div
+            class="absolute left-0 top-0 bottom-0 w-2 bg-brand-indigo animate-pulse"
+          ></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6">
+              <div class="flex items-center gap-3 mb-6">
+                <span
+                  class="px-3 py-1 bg-amber-100 border border-amber-200 text-brand-amber font-display font-bold text-xs uppercase tracking-wider rounded-full"
+                >
+                  <i class="fa-solid fa-star mr-1"></i> Featured
+                </span>
+                <span
+                  class="text-xs text-brand-slate font-semibold uppercase tracking-widest"
+                  >Autonomous Pipeline</span
+                >
+              </div>
+
+              <h3
+                class="font-display font-bold text-2xl lg:text-3xl text-brand-charcoal mb-4"
+              >
+                Human-in-the-Loop Job Curation &amp; AI Scraper Agent
+              </h3>
+
+              <p
+                class="text-brand-slate text-sm lg:text-base leading-relaxed mb-6"
+              >
+                A high-precision asynchronous web crawler aggregating remote
+                postings from Himalayas, WWR, and RemoteOK. Features regex
+                heuristic matching and dynamic SHA-256 deduplication.
+              </p>
+
+              <div class="flex flex-wrap gap-2 mb-8">
+                <span
+                  class="px-2.5 py-1 bg-white text-xs font-semibold text-brand-slate border rounded-md"
+                  >Node.js</span
+                >
+                <span
+                  class="px-2.5 py-1 bg-white text-xs font-semibold text-brand-slate border rounded-md"
+                  >Express.js</span
+                >
+                <span
+                  class="px-2.5 py-1 bg-white text-xs font-semibold text-brand-slate border rounded-md"
+                  >Axios</span
+                >
+                <span
+                  class="px-2.5 py-1 bg-white text-xs font-semibold text-brand-slate border rounded-md"
+                  >SHA-256 Auth</span
+                >
+                <span
+                  class="px-2.5 py-1 bg-white text-xs font-semibold text-brand-slate border rounded-md"
+                  >REST APIs</span
+                >
+              </div>
+
+              <ul class="space-y-3.5 text-brand-slate text-sm">
+                <li class="flex items-start gap-2.5">
+                  <i
+                    class="fa-solid fa-circle-nodes text-brand-indigo mt-1 text-[10px]"
+                  ></i>
+                  <span
+                    >Built async web crawler resolving promise concurrency &amp;
+                    rate limit constraints.</span
+                  >
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i
+                    class="fa-solid fa-circle-nodes text-brand-indigo mt-1 text-[10px]"
+                  ></i>
+                  <span
+                    >Achieved zero database duplicate listings using active
+                    cryptographic fingerprint checks.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <!-- Interactive Job Review Simulator Console -->
+            <div
+              class="lg:col-span-6 bg-white p-6 rounded-2xl border border-slate-200 shadow-xl flex flex-col min-h-[380px]"
+            >
+              <div
+                class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4"
+              >
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-red-400"></span>
+                  <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+                  <span class="w-3 h-3 rounded-full bg-green-400"></span>
+                </div>
+                <span class="text-xs font-bold text-slate-400"
+                  >review_pipeline.console</span
+                >
+              </div>
+
+              <!-- Tab Buttons with Counters -->
+              <div
+                class="flex border-b border-slate-100 mb-4 overflow-x-auto no-scrollbar gap-2"
+              >
+                <button
+                  onclick="switchSimTab('pending')"
+                  id="tab-pending"
+                  class="sim-tab interactive-el px-4 py-2 text-xs font-bold text-brand-indigo border-b-2 border-brand-indigo pb-2 flex items-center gap-1.5 whitespace-nowrap"
+                >
+                  Pending
+                  <span
+                    id="count-pending"
+                    class="px-2 py-0.5 bg-indigo-50 text-[10px] rounded-full"
+                    >3</span
+                  >
+                </button>
+                <button
+                  onclick="switchSimTab('approved')"
+                  id="tab-approved"
+                  class="sim-tab interactive-el px-4 py-2 text-xs font-bold text-slate-400 border-b-2 border-transparent pb-2 flex items-center gap-1.5 whitespace-nowrap"
+                >
+                  Approved
+                  <span
+                    id="count-approved"
+                    class="px-2 py-0.5 bg-slate-100 text-[10px] rounded-full"
+                    >2</span
+                  >
+                </button>
+                <button
+                  onclick="switchSimTab('applied')"
+                  id="tab-applied"
+                  class="sim-tab interactive-el px-4 py-2 text-xs font-bold text-slate-400 border-b-2 border-transparent pb-2 flex items-center gap-1.5 whitespace-nowrap"
+                >
+                  Applied
+                  <span
+                    id="count-applied"
+                    class="px-2 py-0.5 bg-slate-100 text-[10px] rounded-full"
+                    >1</span
+                  >
+                </button>
+                <button
+                  onclick="switchSimTab('rejected')"
+                  id="tab-rejected"
+                  class="sim-tab interactive-el px-4 py-2 text-xs font-bold text-slate-400 border-b-2 border-transparent pb-2 flex items-center gap-1.5 whitespace-nowrap"
+                >
+                  Rejected
+                  <span
+                    id="count-rejected"
+                    class="px-2 py-0.5 bg-slate-100 text-[10px] rounded-full"
+                    >1</span
+                  >
+                </button>
+              </div>
+
+              <!-- Simulator Job List Content -->
+              <div
+                id="sim-jobs-container"
+                class="flex-grow space-y-3 overflow-y-auto max-h-[220px]"
+              >
+                <!-- Dynamic JS generated items will insert here -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECONDARY PROJECTS GRID: 3D Flip Card elements -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Project 1: FinBOT -->
+          <div class="flip-card h-[320px] scroll-reveal">
+            <div class="flip-card-inner">
+              <!-- Front Face -->
+              <div
+                class="flip-card-front bg-slate-50 p-6 border border-slate-200 flex flex-col justify-between h-full shadow-md"
+              >
+                <div>
+                  <span
+                    class="text-[10px] font-bold text-brand-indigo tracking-widest uppercase"
+                    >Financial Agent</span
+                  >
+                  <h4
+                    class="font-display font-bold text-lg text-brand-charcoal mt-1 mb-2"
+                  >
+                    FinBOT — Agentic RAG
+                  </h4>
+                  <div class="flex flex-wrap gap-1.5 mt-4">
+                    <span
+                      class="text-[10px] font-semibold bg-white px-2 py-1 border rounded"
+                      >Python</span
+                    >
+                    <span
+                      class="text-[10px] font-semibold bg-white px-2 py-1 border rounded"
+                      >CrewAI</span
+                    >
+                    <span
+                      class="text-[10px] font-semibold bg-white px-2 py-1 border rounded"
+                      >Qdrant</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="flex items-center justify-between text-xs text-brand-slate font-bold"
+                >
+                  <span>Oct - Dec 2024</span>
+                  <span class="text-brand-indigo hover-active"
+                    >Hover to Flip <i class="fa-solid fa-rotate-right ml-1"></i
+                  ></span>
+                </div>
+              </div>
+              <!-- Back Face -->
+              <div
+                class="flip-card-back bg-brand-indigo p-6 text-white flex flex-col justify-between h-full shadow-lg"
+              >
+                <div>
+                  <h4 class="font-display font-bold text-lg">
+                    FinBOT Architecture
+                  </h4>
+                  <p
+                    class="text-xs text-indigo-100 mt-3 leading-relaxed font-medium"
+                  >
+                    Multi-agent financial analyst with active semantic PDF
+                    vector queries via Qdrant. Computes real-time stock/crypto
+                    tickers and spits out reports instantly.
+                  </p>
+                </div>
+                <a
+                  href="#"
+                  class="interactive-el text-xs bg-white text-brand-indigo px-4 py-2 rounded-xl font-bold w-fit hover:bg-brand-amber hover:text-white transition-colors"
+                >
+                  Systems Spec <i class="fa-solid fa-chevron-right ml-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2: Exam Prep Planner -->
+          <div
+            class="flip-card h-[320px] scroll-reveal"
+            style="transition-delay: 100ms"
+          >
+            <div class="flip-card-inner">
+              <div
+                class="flip-card-front bg-slate-50 p-6 border border-slate-200 flex flex-col justify-between h-full shadow-md"
+              >
+                <div>
+                  <span
+                    class="text-[10px] font-bold text-brand-violet tracking-widest uppercase"
+                    >Workflow Automation</span
+                  >
+                  <h4
+                    class="font-display font-bold text-lg text-brand-charcoal mt-1 mb-2"
+                  >
+                    AI Exam Prep Planner
+                  </h4>
+                  <div class="flex flex-wrap gap-1.5 mt-4">
+                    <span
+                      class="text-[10px] font-semibold bg-white px-2 py-1 border rounded"
+                      >n8n</span
+                    >
+                    <span
+                      class="text-[10px] font-semibold bg-white px-2 py-1 border rounded"
+                      >Mistral OCR</span
+                    >
+                    <span
+                      class="text-[10px] font-semibold bg-white px-2 py-1 border rounded"
+                      >LLMs</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="flex items-center justify-between text-xs text-brand-slate font-bold"
+                >
+                  <span>Dec - Jan 2025</span>
+                  <span class="text-brand-indigo hover-active"
+                    >Hover to Flip <i class="fa-solid fa-rotate-right ml-1"></i
+                  ></span>
+                </div>
+              </div>
+              <div
+                class="flip-card-back bg-brand-violet p-6 text-white flex flex-col justify-between h-full shadow-lg"
+              >
+                <div>
+                  <h4 class="font-display font-bold text-lg">
+                    n8n Automated Graph
+                  </h4>
+                  <p
+                    class="text-xs text-violet-100 mt-3 leading-relaxed font-medium"
+                  >
+                    Ingests complex study materials, extracts semantic nodes
+                    using OCR, and triggers LLM chains to generate customized,
+                    resource-linked preparation schedules.
+                  </p>
+                </div>
+                <a
+                  href="#"
+                  class="interactive-el text-xs bg-white text-brand-violet px-4 py-2 rounded-xl font-bold w-fit hover:bg-brand-amber hover:text-white transition-colors"
+                >
+                  See Workflow <i class="fa-solid fa-chevron-right ml-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3: PlotMaster EDA -->
+          <div
+            class="flip-card h-[320px] scroll-reveal"
+            style="transition-delay: 200ms"
+          >
+            <div class="flip-card-inner">
+              <div
+                class="flip-card-front bg-slate-50 p-6 border border-slate-200 flex flex-col justify-between h-full shadow-md"
+              >
+                <div>
+                  <span
+                    class="text-[10px] font-bold text-brand-amber tracking-widest uppercase"
+                    >Data Analytics</span
+                  >
+                  <h4
+                    class="font-display font-bold text-lg text-brand-charcoal mt-1 mb-2"
+                  >
+                    PlotMaster — EDA Tool
+                  </h4>
+                  <div class="flex flex-wrap gap-1.5 mt-4">
+                    <span
+                      class="text-[10px] font-semibold bg-white px-2 py-1 border rounded"
+                      >Streamlit</span
+                    >
+                    <span
+                      class="text-[10px] font-semibold bg-white px-2 py-1 border rounded"
+                      >Pandas</span
+                    >
+                    <span
+                      class="text-[10px] font-semibold bg-white px-2 py-1 border rounded"
+                      >NumPy</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="flex items-center justify-between text-xs text-brand-slate font-bold"
+                >
+                  <span>Sep - Nov 2024</span>
+                  <span class="text-brand-indigo hover-active"
+                    >Hover to Flip <i class="fa-solid fa-rotate-right ml-1"></i
+                  ></span>
+                </div>
+              </div>
+              <div
+                class="flip-card-back bg-brand-amber p-6 text-white flex flex-col justify-between h-full shadow-lg"
+              >
+                <div>
+                  <h4 class="font-display font-bold text-lg">
+                    PlotMaster EDA Pipeline
+                  </h4>
+                  <p
+                    class="text-xs text-amber-50 mt-3 leading-relaxed font-medium"
+                  >
+                    Allows dynamic file uploads, conducts automatic
+                    missing-value corrections, and renders real-time
+                    preprocessing graphs and statistical dashboards for
+                    datasets.
+                  </p>
+                </div>
+                <a
+                  href="#"
+                  class="interactive-el text-xs bg-white text-brand-amber px-4 py-2 rounded-xl font-bold w-fit hover:bg-brand-indigo transition-colors"
+                >
+                  Launch Console <i class="fa-solid fa-chevron-right ml-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4: Leaf Disease CNN -->
+          <div
+            class="flip-card h-[320px] scroll-reveal"
+            style="transition-delay: 300ms"
+          >
+            <div class="flip-card-inner">
+              <div
+                class="flip-card-front bg-slate-50 p-6 border border-slate-200 flex flex-col justify-between h-full shadow-md"
+              >
+                <div>
+                  <span
+                    class="text-[10px] font-bold text-emerald-600 tracking-widest uppercase"
+                    >Deep Learning</span
+                  >
+                  <h4
+                    class="font-display font-bold text-lg text-brand-charcoal mt-1 mb-2"
+                  >
+                    Plant Disease CNN
+                  </h4>
+                  <div class="flex flex-wrap gap-1.5 mt-4">
+                    <span
+                      class="text-[10px] font-semibold bg-white px-2 py-1 border rounded"
+                      >TensorFlow</span
+                    >
+                    <span
+                      class="text-[10px] font-semibold bg-white px-2 py-1 border rounded"
+                      >CNN</span
+                    >
+                    <span
+                      class="text-[10px] font-semibold bg-white px-2 py-1 border rounded"
+                      >OpenCV</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="flex items-center justify-between text-xs text-brand-slate font-bold"
+                >
+                  <span>Jan - Apr 2025</span>
+                  <span class="text-brand-indigo hover-active"
+                    >Hover to Flip <i class="fa-solid fa-rotate-right ml-1"></i
+                  ></span>
+                </div>
+              </div>
+              <div
+                class="flip-card-back bg-emerald-600 p-6 text-white flex flex-col justify-between h-full shadow-lg"
+              >
+                <div>
+                  <h4 class="font-display font-bold text-lg">
+                    CNN Classification
+                  </h4>
+                  <p
+                    class="text-xs text-emerald-50 mt-3 leading-relaxed font-medium"
+                  >
+                    Trained an image classifier to detect 38 plant disease
+                    classes with 92% validation accuracy on over 87,000 images.
+                    Integrated stream-frame predictions.
+                  </p>
+                </div>
+                <a
+                  href="#"
+                  class="interactive-el text-xs bg-white text-emerald-600 px-4 py-2 rounded-xl font-bold w-fit hover:bg-brand-amber hover:text-white transition-colors"
+                >
+                  Model Architecture
+                  <i class="fa-solid fa-chevron-right ml-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section
+      id="certifications"
+      class="py-24 bg-slate-50 border-y border-slate-200/50"
+    >
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex items-center gap-3 mb-4 scroll-reveal">
+          <span class="w-10 h-0.5 bg-brand-indigo"></span>
+          <span
+            class="font-display font-bold text-sm uppercase tracking-widest text-brand-indigo"
+            >05 / Verifications</span
+          >
+        </div>
+        <h2
+          class="font-display text-3xl md:text-4xl font-bold tracking-tight text-brand-charcoal mb-16 scroll-reveal"
+        >
+          Credentials &amp; Certifications
+        </h2>
+
+        <!-- FEATURED CO-BRANDED CERTIFICATE -->
+        <div
+          class="scroll-reveal bg-gradient-to-r from-brand-indigo to-brand-violet text-white p-8 lg:p-12 rounded-3xl mb-12 shadow-xl relative overflow-hidden shimmer-card"
+        >
+          <div class="absolute right-6 top-6 flex items-center gap-2">
+            <span
+              class="px-3 py-1 bg-amber-500 text-white font-display font-bold text-[10px] uppercase tracking-wider rounded-full flex items-center gap-1.5 shadow-md"
+            >
+              <i class="fa-solid fa-trophy"></i> Featured Certification
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 mb-6 mt-4 lg:mt-0">
+            <div
+              class="bg-white/10 backdrop-blur-md border border-white/20 px-4 py-1.5 rounded-full text-xs font-bold text-white uppercase tracking-widest flex items-center gap-2"
+            >
+              <span>Kaggle × Google</span>
+            </div>
+          </div>
+
+          <div class="max-w-3xl">
+            <h3
+              class="font-display font-bold text-2xl lg:text-3xl tracking-tight text-white mb-4"
+            >
+              Kaggle × Google — 5-Day AI Agents Intensive
+            </h3>
+            <p
+              class="text-indigo-100 text-sm md:text-base leading-relaxed mb-8 font-medium"
+            >
+              Comprehensive production accreditation covering end-to-end AI
+              agent construction, threat mitigations, long-term memory
+              configurations, and dynamic prompt evaluation metrics.
+            </p>
+
+            <div
+              class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-indigo-50"
+            >
+              <div class="flex items-center gap-3">
+                <i class="fa-regular fa-circle-check text-brand-amber"></i>
+                <span>Multi-agent communication structures</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <i class="fa-regular fa-circle-check text-brand-amber"></i>
+                <span>API Tool-calls &amp; sandboxed execution</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <i class="fa-regular fa-circle-check text-brand-amber"></i>
+                <span>Agent security evaluation and guardrails</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <i class="fa-regular fa-circle-check text-brand-amber"></i>
+                <span>Cloud deployment under production specs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certifications Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- AWS Cloud Prac -->
+          <div
+            class="scroll-reveal bg-white p-6 rounded-2xl border-t-4 border-t-brand-amber border border-slate-200 shadow-sm hover:translate-y-[-4px] hover:shadow-md transition-all duration-300"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <div
+                class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-brand-amber text-lg"
+              >
+                <i class="fa-brands fa-aws"></i>
+              </div>
+              <span
+                class="text-[10px] font-bold text-slate-400 uppercase tracking-widest"
+                >Amazon Web Services</span
+              >
+            </div>
+            <h4
+              class="font-display font-bold text-brand-charcoal text-base mb-2"
+            >
+              AWS Certified Cloud Practitioner
+            </h4>
+            <p class="text-xs text-brand-slate leading-relaxed font-medium">
+              Covers cloud foundations, global infrastructure security,
+              compliance protocols, and budgeting tools.
+            </p>
+          </div>
+
+          <!-- AWS Sol Arch -->
+          <div
+            class="scroll-reveal bg-white p-6 rounded-2xl border-t-4 border-t-brand-amber border border-slate-200 shadow-sm hover:translate-y-[-4px] hover:shadow-md transition-all duration-300"
+            style="transition-delay: 100ms"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <div
+                class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-brand-amber text-lg"
+              >
+                <i class="fa-solid fa-cloud"></i>
+              </div>
+              <span
+                class="text-[10px] font-bold text-slate-400 uppercase tracking-widest"
+                >AWS Associate</span
+              >
+            </div>
+            <h4
+              class="font-display font-bold text-brand-charcoal text-base mb-2"
+            >
+              AWS Certified Solutions Architect
+            </h4>
+            <p class="text-xs text-brand-slate leading-relaxed font-medium">
+              Rigorous blueprint testing covering fault-tolerant, resilient,
+              high-availability multi-tier cloud architectures.
+            </p>
+          </div>
+
+          <!-- Google Analytics -->
+          <div
+            class="scroll-reveal bg-white p-6 rounded-2xl border-t-4 border-t-brand-indigo border border-slate-200 shadow-sm hover:translate-y-[-4px] hover:shadow-md transition-all duration-300"
+            style="transition-delay: 200ms"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <div
+                class="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-brand-indigo text-lg"
+              >
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+              <span
+                class="text-[10px] font-bold text-slate-400 uppercase tracking-widest"
+                >Google Credential</span
+              >
+            </div>
+            <h4
+              class="font-display font-bold text-brand-charcoal text-base mb-2"
+            >
+              Google Analytics for Beginners
+            </h4>
+            <p class="text-xs text-brand-slate leading-relaxed font-medium">
+              Data stream optimization, custom filtering metrics, standard
+              cohort modeling, and user journey reports.
+            </p>
+          </div>
+
+          <!-- AI and Business -->
+          <div
+            class="scroll-reveal bg-white p-6 rounded-2xl border-t-4 border-t-brand-violet border border-slate-200 shadow-sm hover:translate-y-[-4px] hover:shadow-md transition-all duration-300"
+            style="transition-delay: 300ms"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <div
+                class="w-10 h-10 rounded-xl bg-violet-500/10 flex items-center justify-center text-brand-violet text-lg"
+              >
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <span
+                class="text-[10px] font-bold text-slate-400 uppercase tracking-widest"
+                >Business Strategy</span
+              >
+            </div>
+            <h4
+              class="font-display font-bold text-brand-charcoal text-base mb-2"
+            >
+              AI &amp; Business Strategy
+            </h4>
+            <p class="text-xs text-brand-slate leading-relaxed font-medium">
+              Designing organization-level machine learning roadmaps, cost
+              metrics, risk vectors, and mitigation ethics.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-24 bg-white relative">
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center max-w-2xl mx-auto mb-16 scroll-reveal">
+          <div class="inline-flex items-center gap-3 mb-4">
+            <span class="w-8 h-0.5 bg-brand-indigo"></span>
+            <span
+              class="font-display font-bold text-sm uppercase tracking-widest text-brand-indigo"
+              >06 / Education</span
+            >
+            <span class="w-8 h-0.5 bg-brand-indigo"></span>
+          </div>
+          <h2
+            class="font-display text-3xl md:text-4xl font-bold tracking-tight text-brand-charcoal"
+          >
+            Academic Foundation
+          </h2>
+          <p
+            class="text-xs text-brand-indigo font-bold mt-2 uppercase tracking-wider flex items-center justify-center gap-1.5"
+          >
+            <i class="fa-solid fa-graduation-cap animate-bounce"></i> Click any
+            card to expand full records
+          </p>
+        </div>
+
+        <div class="max-w-3xl mx-auto space-y-4">
+          <!-- B.Tech Card -->
+          <div
+            onclick="toggleAccordion('edu-1')"
+            class="scroll-reveal bg-slate-50 border border-slate-200/80 rounded-2xl p-6 hover:bg-white hover:shadow-md hover:border-brand-indigo/30 transition-all duration-300 cursor-pointer"
+          >
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-brand-indigo text-lg"
+                >
+                  <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                  <h3
+                    class="font-display font-bold text-lg text-brand-charcoal"
+                  >
+                    B.Tech in Information Technology
+                  </h3>
+                  <p class="text-sm font-semibold text-brand-slate">
+                    VIT Vellore | CGPA: 8.1
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <span
+                  class="text-xs font-bold text-slate-400 bg-slate-100 px-3 py-1 rounded-full whitespace-nowrap"
+                  >2021 – 2025</span
+                >
+                <i
+                  id="arrow-edu-1"
+                  class="fa-solid fa-chevron-down text-brand-slate transition-transform duration-300"
+                ></i>
+              </div>
+            </div>
+            <div
+              id="content-edu-1"
+              class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
+            >
+              <div
+                class="pt-6 border-t border-slate-200 mt-4 text-brand-slate text-sm space-y-3"
+              >
+                <p>
+                  Completed intensive training in algorithms, vector computing,
+                  networks, and advanced software engineering architectures.
+                </p>
+                <div class="flex flex-wrap gap-2 pt-2">
+                  <span
+                    class="bg-white border text-xs px-2.5 py-1 rounded-full font-semibold"
+                    >Algorithms</span
+                  >
+                  <span
+                    class="bg-white border text-xs px-2.5 py-1 rounded-full font-semibold"
+                    >Database Systems</span
+                  >
+                  <span
+                    class="bg-white border text-xs px-2.5 py-1 rounded-full font-semibold"
+                    >Web Arch</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Senior Secondary -->
+          <div
+            onclick="toggleAccordion('edu-2')"
+            class="scroll-reveal bg-slate-50 border border-slate-200/80 rounded-2xl p-6 hover:bg-white hover:shadow-md hover:border-brand-indigo/30 transition-all duration-300 cursor-pointer"
+          >
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-10 h-10 rounded-xl bg-violet-50 flex items-center justify-center text-brand-violet text-lg"
+                >
+                  <i class="fa-solid fa-building-columns"></i>
+                </div>
+                <div>
+                  <h3
+                    class="font-display font-bold text-lg text-brand-charcoal"
+                  >
+                    Senior Secondary School
+                  </h3>
+                  <p class="text-sm font-semibold text-brand-slate">
+                    Sri Chaitanya Junior College, Vijayawada | Score: 95%
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <span
+                  class="text-xs font-bold text-slate-400 bg-slate-100 px-3 py-1 rounded-full whitespace-nowrap"
+                  >2019 – 2021</span
+                >
+                <i
+                  id="arrow-edu-2"
+                  class="fa-solid fa-chevron-down text-brand-slate transition-transform duration-300"
+                ></i>
+              </div>
+            </div>
+            <div
+              id="content-edu-2"
+              class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
+            >
+              <div
+                class="pt-6 border-t border-slate-200 mt-4 text-brand-slate text-sm space-y-2"
+              >
+                <p>
+                  Specialized stream focus on Physics, Mathematics, and Computer
+                  Science structures. Graduated with honors distinction.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary School -->
+          <div
+            onclick="toggleAccordion('edu-3')"
+            class="scroll-reveal bg-slate-50 border border-slate-200/80 rounded-2xl p-6 hover:bg-white hover:shadow-md hover:border-brand-indigo/30 transition-all duration-300 cursor-pointer"
+          >
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-brand-amber text-lg"
+                >
+                  <i class="fa-solid fa-school"></i>
+                </div>
+                <div>
+                  <h3
+                    class="font-display font-bold text-lg text-brand-charcoal"
+                  >
+                    Secondary School
+                  </h3>
+                  <p class="text-sm font-semibold text-brand-slate">
+                    Sri Vijnana Vihara School, Vijayawada | CGPA: 9.8
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <span
+                  class="text-xs font-bold text-slate-400 bg-slate-100 px-3 py-1 rounded-full whitespace-nowrap"
+                  >Till 2019</span
+                >
+                <i
+                  id="arrow-edu-3"
+                  class="fa-solid fa-chevron-down text-brand-slate transition-transform duration-300"
+                ></i>
+              </div>
+            </div>
+            <div
+              id="content-edu-3"
+              class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
+            >
+              <div
+                class="pt-6 border-t border-slate-200 mt-4 text-brand-slate text-sm space-y-2"
+              >
+                <p>
+                  Foundational computer science training, state logic basics,
+                  and advanced mathematical curricula.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section
+      id="contact"
+      class="py-24 bg-gradient-to-tr from-brand-indigo to-brand-violet text-white overflow-hidden relative"
+    >
+      <div class="max-w-4xl mx-auto px-6 relative z-10 text-center">
+        <h2
+          class="font-display text-4xl md:text-5xl font-bold tracking-tight mb-4 scroll-reveal"
+        >
+          Let's Build Something Together
+        </h2>
+        <p
+          class="text-indigo-100 max-w-xl mx-auto mb-12 scroll-reveal text-sm md:text-base leading-relaxed font-medium"
+        >
+          Currently seeking full-time opportunities in AI Engineering,
+          Autonomous Workflows, and Full-Stack Development. Drop a line to start
+          collaborating!
+        </p>
+
+        <!-- Contact Form -->
+        <form
+          id="contact-form"
+          onsubmit="handleFormSubmit(event)"
+          class="scroll-reveal bg-white text-brand-charcoal p-8 rounded-3xl border border-white/20 shadow-2xl max-w-lg mx-auto text-left relative overflow-hidden"
+        >
+          <div class="space-y-5">
+            <!-- Name field -->
+            <div class="relative">
+              <label
+                class="block text-xs font-bold text-brand-slate uppercase tracking-wider mb-1.5"
+                for="form-name"
+                >Name</label
+              >
+              <input
+                required
+                type="text"
+                id="form-name"
+                class="interactive-el w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-brand-indigo focus:bg-white transition-all text-sm font-semibold"
+                placeholder="Jane Doe"
+              />
+            </div>
+
+            <!-- Email field -->
+            <div class="relative">
+              <label
+                class="block text-xs font-bold text-brand-slate uppercase tracking-wider mb-1.5"
+                for="form-email"
+                >Email Address</label
+              >
+              <input
+                required
+                type="email"
+                id="form-email"
+                class="interactive-el w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-brand-indigo focus:bg-white transition-all text-sm font-semibold"
+                placeholder="jane@example.com"
+              />
+            </div>
+
+            <!-- Message field -->
+            <div class="relative">
+              <label
+                class="block text-xs font-bold text-brand-slate uppercase tracking-wider mb-1.5"
+                for="form-msg"
+                >Message Details</label
+              >
+              <textarea
+                required
+                id="form-msg"
+                rows="4"
+                class="interactive-el w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-brand-indigo focus:bg-white transition-all text-sm font-semibold resize-none"
+                placeholder="Let's build awesome applications..."
+              ></textarea>
+            </div>
+
+            <!-- Send State-Driven Button -->
+            <button
+              type="submit"
+              id="form-submit-btn"
+              class="interactive-el w-full py-4 bg-brand-indigo text-white font-semibold rounded-xl hover:bg-brand-violet transition-colors flex items-center justify-center gap-2 shadow-lg shadow-indigo-100"
+            >
+              <span id="btn-text">Transmit Message</span>
+              <i id="btn-icon" class="fa-solid fa-paper-plane text-xs"></i>
+            </button>
+          </div>
+        </form>
+
+        <!-- Socials row -->
+        <div class="flex items-center justify-center gap-6 mt-16 scroll-reveal">
+          <a
+            href="https://www.linkedin.com/in/sriramachaitanyamurthy/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="interactive-el w-12 h-12 rounded-full bg-white/10 hover:bg-white border border-white/20 flex items-center justify-center text-white hover:text-brand-indigo hover:scale-110 transition-all duration-300"
+          >
+            <i class="fa-brands fa-linkedin-in text-lg"></i>
+          </a>
+          <a
+            href="https://github.com/sriramachaitanya2003"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="interactive-el w-12 h-12 rounded-full bg-white/10 hover:bg-white border border-white/20 flex items-center justify-center text-white hover:text-brand-indigo hover:scale-110 transition-all duration-300"
+          >
+            <i class="fa-brands fa-github text-lg"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-white border-t border-slate-200">
+      <div
+        class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-sm"
+      >
+        <p
+          class="text-brand-slate font-medium text-center md:text-left select-none"
+        >
+          Designed &amp; Built by
+          <span class="font-bold text-brand-charcoal">Srirama Chaitanya</span>
+          &copy; 2026
+        </p>
+
+        <div class="flex items-center gap-6">
+          <a
+            href="#hero"
+            class="interactive-el text-xs uppercase tracking-widest font-bold text-brand-slate hover:text-brand-indigo transition-colors flex items-center gap-1"
+          >
+            <span>Top</span>
+            <i class="fa-solid fa-arrow-turn-up text-[10px]"></i>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Easter Egg Alert Toast banner -->
+    <div
+      id="toast"
+      class="bg-brand-charcoal border border-brand-indigo text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3"
+    >
+      <div
+        class="w-8 h-8 rounded-full bg-brand-indigo/10 flex items-center justify-center text-brand-amber"
+      >
+        <i class="fa-solid fa-wand-magic-sparkles animate-pulse"></i>
+      </div>
+      <div>
+        <h4 class="font-display font-bold text-sm">Konami Code Decoded!</h4>
+        <p class="text-xs text-slate-300">You discovered the easter egg! 🎉</p>
+      </div>
+    </div>
+
+    <!-- Core Interactive Script Logic -->
+    <script>
+      // Global State
+      let simTab = "pending";
+      const mockJobs = [
+        {
+          id: 1,
+          title: "AI Automation Specialist",
+          platform: "RemoteOK",
+          pay: "$120k",
+          status: "pending",
+        },
+        {
+          id: 2,
+          title: "Agentic RAG Architect",
+          platform: "We Work Remotely",
+          pay: "$140k",
+          status: "pending",
+        },
+        {
+          id: 3,
+          title: "Evaluation Specialist",
+          platform: "Himalayas",
+          pay: "$110k",
+          status: "pending",
+        },
+        {
+          id: 4,
+          title: "Python Agent Developer",
+          platform: "Himalayas",
+          pay: "$135k",
+          status: "approved",
+        },
+        {
+          id: 5,
+          title: "Prompt Systems Engineer",
+          platform: "RemoteOK",
+          pay: "$125k",
+          status: "approved",
+        },
+        {
+          id: 6,
+          title: "Full Stack Integrator",
+          platform: "We Work Remotely",
+          pay: "$115k",
+          status: "applied",
+        },
+        {
+          id: 7,
+          title: "Cognitive Chain Architect",
+          platform: "Himalayas",
+          pay: "$150k",
+          status: "rejected",
+        },
+      ];
+
+      // Mobile Navbar Slide down Toggle
+      const mobileMenuBtn = document.getElementById("mobile-menu-toggle");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const hamburgerIcon = document.getElementById("hamburger-icon");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+        if (mobileMenu.classList.contains("hidden")) {
+          hamburgerIcon.className = "fa-solid fa-bars text-xl";
+        } else {
+          hamburgerIcon.className = "fa-solid fa-xmark text-xl";
+        }
+      });
+
+      // Close mobile menu on clicking any navigation items
+      document.querySelectorAll(".mobile-nav-item").forEach((item) => {
+        item.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+          hamburgerIcon.className = "fa-solid fa-bars text-xl";
+        });
+      });
+
+      // Typewriter effect for Hero subhead roles
+      const typewriterRoles = [
+        "AI Engineer",
+        "Prompt Engineer",
+        "AI Evaluation Analyst",
+        "Full-Stack Developer",
+      ];
+      let roleIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+      const typewriterTextEl = document.getElementById("typewriter-text");
+
+      function runTypewriter() {
+        const currentRole = typewriterRoles[roleIndex];
+        if (isDeleting) {
+          typewriterTextEl.textContent = currentRole.substring(
+            0,
+            charIndex - 1,
+          );
+          charIndex--;
+        } else {
+          typewriterTextEl.textContent = currentRole.substring(
+            0,
+            charIndex + 1,
+          );
+          charIndex++;
+        }
+
+        let speed = isDeleting ? 40 : 100;
+        if (!isDeleting && charIndex === currentRole.length) {
+          speed = 1800; // Pause at end of text
+          isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          roleIndex = (roleIndex + 1) % typewriterRoles.length;
+          speed = 500; // Delay before starting next word
+        }
+        setTimeout(runTypewriter, speed);
+      }
+      setTimeout(runTypewriter, 1100);
+
+      // Custom Spring inertia follow cursor
+      const cursor = document.getElementById("custom-cursor");
+      const cursorDot = document.getElementById("custom-cursor-dot");
+      let mouseX = 0,
+        mouseY = 0;
+      let cursorX = 0,
+        cursorY = 0;
+      let cursorInitialized = false;
+
+      window.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+        // Initialize cursor positions instantly on first move to prevent 0,0 leap
+        if (!cursorInitialized) {
+          cursorX = mouseX;
+          cursorY = mouseY;
+          cursorInitialized = true;
+        }
+
+        if (cursorDot) {
+          cursorDot.style.left = mouseX + "px";
+          cursorDot.style.top = mouseY + "px";
+          cursorDot.style.opacity = "1";
+        }
+        if (cursor) {
+          cursor.style.opacity = "1";
+        }
+      });
+
+      function updateCursorPosition() {
+        if (cursorInitialized) {
+          // Custom Spring Inertia
+          cursorX += (mouseX - cursorX) * 0.15;
+          cursorY += (mouseY - cursorY) * 0.15;
+          if (cursor) {
+            cursor.style.left = cursorX + "px";
+            cursor.style.top = cursorY + "px";
+          }
+        }
+        requestAnimationFrame(updateCursorPosition);
+      }
+      requestAnimationFrame(updateCursorPosition);
+
+      // Dynamic Hover classes trigger
+      document
+        .querySelectorAll(".interactive-el, a, button, select, input, textarea")
+        .forEach((elem) => {
+          elem.addEventListener("mouseenter", () => {
+            document.body.classList.add("hover-active");
+          });
+          elem.addEventListener("mouseleave", () => {
+            document.body.classList.remove("hover-active");
+          });
+        });
+
+      // Top scroll progress fill
+      window.addEventListener("scroll", () => {
+        const winScroll =
+          document.body.scrollTop || document.documentElement.scrollTop;
+        const height =
+          document.documentElement.scrollHeight -
+          document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        const scrollProgressBar = document.getElementById("scroll-progress");
+        if (scrollProgressBar) {
+          scrollProgressBar.style.width = scrolled + "%";
+        }
+
+        // Self drawing vertical timeline tracker progress
+        const timelineFill = document.getElementById("timeline-fill");
+        if (timelineFill) {
+          const experienceSec = document.getElementById("experience");
+          const rect = experienceSec.getBoundingClientRect();
+          const elementHeight = rect.height;
+          const visibleHeight = window.innerHeight - rect.top;
+          if (visibleHeight > 0) {
+            let percentage = (visibleHeight / elementHeight) * 100;
+            if (percentage > 100) percentage = 100;
+            timelineFill.style.height = percentage + "%";
+          } else {
+            timelineFill.style.height = "0%";
+          }
+        }
+      });
+
+      // Intersection Observer for staggered count up and content fades
+      const statsElements = document.querySelectorAll(".counter-number");
+      const scrollRevealElements = document.querySelectorAll(".scroll-reveal");
+
+      const statsObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const target = parseInt(entry.target.getAttribute("data-target"));
+              let current = 0;
+              const duration = 1200;
+              const step = Math.ceil(target / (duration / 16));
+              const interval = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                  entry.target.textContent = target;
+                  clearInterval(interval);
+                } else {
+                  entry.target.textContent = current;
+                }
+              }, 16);
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.5 },
+      );
+
+      statsElements.forEach((el) => statsObserver.observe(el));
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+              setTimeout(() => {
+                entry.target.classList.add("revealed");
+              }, i * 40); // Standard micro stagger
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+
+      scrollRevealElements.forEach((el) => revealObserver.observe(el));
+
+      // Interactive Featured Project Tab Simulator UI controller
+      function updateSimulatorUI() {
+        const container = document.getElementById("sim-jobs-container");
+        container.innerHTML = "";
+
+        // Filter local lists
+        const filtered = mockJobs.filter((j) => j.status === simTab);
+
+        // Render tab elements dynamically
+        if (filtered.length === 0) {
+          container.innerHTML = `
+          <div class="h-28 flex flex-col items-center justify-center text-center text-slate-300">
+            <i class="fa-solid fa-box-open text-2xl mb-1.5"></i>
+            <span class="text-xs font-semibold">List is empty</span>
+          </div>`;
+        } else {
+          filtered.forEach((job) => {
+            const div = document.createElement("div");
+            div.className =
+              "flex items-center justify-between p-3.5 bg-slate-50 hover:bg-slate-100/80 rounded-xl border border-slate-200/60 shadow-sm transition-all";
+
+            let actions = "";
+            if (simTab === "pending") {
+              actions = `
+              <div class="flex items-center gap-1.5">
+                <button onclick="changeJobStatus(${job.id}, 'approved')" class="interactive-el px-2.5 py-1.5 bg-brand-indigo hover:bg-brand-violet text-white text-[10px] font-bold rounded-lg transition-colors flex items-center gap-1">
+                  <i class="fa-solid fa-check"></i> Approve
+                </button>
+                <button onclick="changeJobStatus(${job.id}, 'rejected')" class="interactive-el px-2.5 py-1.5 bg-slate-200 hover:bg-red-500 hover:text-white text-slate-600 text-[10px] font-bold rounded-lg transition-colors flex items-center gap-1">
+                  <i class="fa-solid fa-trash"></i> Reject
+                </button>
+              </div>`;
+            } else if (simTab === "approved") {
+              actions = `
+              <button onclick="changeJobStatus(${job.id}, 'applied')" class="interactive-el px-2.5 py-1.5 bg-brand-amber hover:bg-amber-600 text-white text-[10px] font-bold rounded-lg transition-colors flex items-center gap-1">
+                <i class="fa-solid fa-paper-plane"></i> Apply
+              </button>`;
+            } else if (simTab === "applied") {
+              actions = `<span class="text-[10px] font-bold text-emerald-500 px-2 py-1 bg-emerald-50 rounded-md border border-emerald-100">Applied ✓</span>`;
+            } else {
+              actions = `<span class="text-[10px] font-bold text-red-500 px-2 py-1 bg-red-50 rounded-md border border-red-100">Rejected</span>`;
+            }
+
+            div.innerHTML = `
+            <div>
+              <h5 class="text-xs font-bold text-brand-charcoal leading-none mb-1">${job.title}</h5>
+              <div class="flex items-center gap-2 text-[10px] text-brand-slate font-medium">
+                <span>${job.platform}</span>
+                <span>•</span>
+                <span class="text-brand-amber font-bold">${job.pay}</span>
+              </div>
+            </div>
+            ${actions}
+          `;
+            container.appendChild(div);
+          });
+        }
+
+        // Live Badge counters mapping
+        document.getElementById("count-pending").textContent = mockJobs.filter(
+          (j) => j.status === "pending",
+        ).length;
+        document.getElementById("count-approved").textContent = mockJobs.filter(
+          (j) => j.status === "approved",
+        ).length;
+        document.getElementById("count-applied").textContent = mockJobs.filter(
+          (j) => j.status === "applied",
+        ).length;
+        document.getElementById("count-rejected").textContent = mockJobs.filter(
+          (j) => j.status === "rejected",
+        ).length;
+      }
+
+      function switchSimTab(tab) {
+        simTab = tab;
+        document.querySelectorAll(".sim-tab").forEach((b) => {
+          b.classList.remove("text-brand-indigo", "border-brand-indigo");
+          b.classList.add("text-slate-400", "border-transparent");
+        });
+        document
+          .getElementById(`tab-${tab}`)
+          .classList.remove("text-slate-400", "border-transparent");
+        document
+          .getElementById(`tab-${tab}`)
+          .classList.add("text-brand-indigo", "border-brand-indigo");
+        updateSimulatorUI();
+      }
+
+      function changeJobStatus(id, newStatus) {
+        const job = mockJobs.find((j) => j.id === id);
+        if (job) {
+          job.status = newStatus;
+          updateSimulatorUI();
+        }
+      }
+
+      // Init project simulator list
+      updateSimulatorUI();
+
+      // Educational timelines Accordions toggles
+      function toggleAccordion(id) {
+        const el = document.getElementById(`content-${id}`);
+        const arrow = document.getElementById(`arrow-${id}`);
+        if (el.style.maxHeight === "0px" || !el.style.maxHeight) {
+          el.style.maxHeight = el.scrollHeight + "px";
+          arrow.style.transform = "rotate(180deg)";
+        } else {
+          el.style.maxHeight = "0px";
+          arrow.style.transform = "rotate(0deg)";
+        }
+      }
+
+      // Contact state-driven form Submission simulator
+      function handleFormSubmit(e) {
+        e.preventDefault();
+        const btn = document.getElementById("form-submit-btn");
+        const text = document.getElementById("btn-text");
+        const icon = document.getElementById("btn-icon");
+
+        btn.disabled = true;
+        text.textContent = "Transmitting Data...";
+        icon.className = "fa-solid fa-spinner animate-spin text-xs";
+
+        setTimeout(() => {
+          text.textContent = "Sent Successfully ✓";
+          icon.className = "fa-solid fa-circle-check text-xs";
+          btn.classList.remove("bg-brand-indigo");
+          btn.classList.add("bg-emerald-600");
+          document.getElementById("contact-form").reset();
+
+          setTimeout(() => {
+            text.textContent = "Transmit Message";
+            icon.className = "fa-solid fa-paper-plane text-xs";
+            btn.classList.remove("bg-emerald-600");
+            btn.classList.add("bg-brand-indigo");
+            btn.disabled = false;
+          }, 3000);
+        }, 1400);
+      }
+
+      // Interactive Connection Canvas on Hero background
+      const canvas = document.getElementById("network-canvas");
+      if (canvas) {
+        const ctx = canvas.getContext("2d");
+        let particles = [];
+        const particleCount = 42;
+        let width = (canvas.width = canvas.offsetWidth);
+        let height = (canvas.height = canvas.offsetHeight);
+
+        window.addEventListener("resize", () => {
+          width = canvas.width = canvas.offsetWidth;
+          height = canvas.height = canvas.offsetHeight;
+        });
+
+        class Particle {
+          constructor() {
+            this.x = Math.random() * width;
+            this.y = Math.random() * height;
+            this.vx = (Math.random() - 0.5) * 0.4;
+            this.vy = (Math.random() - 0.5) * 0.4;
+            this.radius = Math.random() * 2 + 1;
+          }
+          update() {
+            this.x += this.vx;
+            this.y += this.vy;
+            if (this.x < 0 || this.x > width) this.vx *= -1;
+            if (this.y < 0 || this.y > height) this.vy *= -1;
+          }
+          draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(79, 70, 229, 0.4)";
+            ctx.fill();
+          }
+        }
+
+        for (let i = 0; i < particleCount; i++) {
+          particles.push(new Particle());
+        }
+
+        function animate() {
+          ctx.clearRect(0, 0, width, height);
+          particles.forEach((p) => {
+            p.update();
+            p.draw();
+          });
+
+          // Draw connections between nodes nearby
+          for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+              const dx = particles[i].x - particles[j].x;
+              const dy = particles[i].y - particles[j].y;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < 110) {
+                ctx.beginPath();
+                ctx.moveTo(particles[i].x, particles[i].y);
+                ctx.lineTo(particles[j].x, particles[j].y);
+                ctx.strokeStyle = `rgba(124, 58, 237, ${0.15 - (dist / 110) * 0.15})`;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+
+            // Active gravity line connect directly to mouse coordinates
+            const dxMouse = particles[i].x - mouseX;
+            const dyMouse = particles[i].y - mouseY;
+            const distMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
+            if (distMouse < 180) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(mouseX, mouseY);
+              ctx.strokeStyle = `rgba(79, 70, 229, ${0.2 - (distMouse / 180) * 0.2})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+          requestAnimationFrame(animate);
+        }
+        requestAnimationFrame(animate);
+      }
+
+      // Konami Code Easter Egg Implementation with physics engine particles
+      const konamiSequence = [
+        "ArrowUp",
+        "ArrowUp",
+        "ArrowDown",
+        "ArrowDown",
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowLeft",
+        "ArrowRight",
+        "b",
+        "a",
+      ];
+      let konamiIndex = 0;
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === konamiSequence[konamiIndex]) {
+          konamiIndex++;
+          if (konamiIndex === konamiSequence.length) {
+            triggerConfettiBlast();
+            konamiIndex = 0;
+          }
+        } else {
+          konamiIndex = 0;
+        }
+      });
+
+      function triggerConfettiBlast() {
+        // Toast notification
+        const toast = document.getElementById("toast");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 5000);
+
+        // Trigger high-performance Canvas particle storm
+        const confettiCanvas = document.getElementById("confetti-canvas");
+        confettiCanvas.classList.remove("hidden");
+        const confettiCtx = confettiCanvas.getContext("2d");
+        let confettiArray = [];
+        const particleCount = 120;
+
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+
+        class ConfettiParticle {
+          constructor() {
+            this.x = Math.random() * confettiCanvas.width;
+            this.y = -20;
+            this.size = Math.random() * 8 + 4;
+            this.speedY = Math.random() * 5 + 3;
+            this.speedX = (Math.random() - 0.5) * 4;
+            this.color = `hsl(${Math.random() * 360}, 85%, 65%)`;
+            this.rotation = Math.random() * 360;
+            this.rotationSpeed = (Math.random() - 0.5) * 5;
+          }
+          update() {
+            this.y += this.speedY;
+            this.x += this.speedX;
+            this.rotation += this.rotationSpeed;
+          }
+          draw() {
+            confettiCtx.save();
+            confettiCtx.translate(this.x, this.y);
+            confettiCtx.rotate((this.rotation * Math.PI) / 180);
+            confettiCtx.fillStyle = this.color;
+            confettiCtx.fillRect(
+              -this.size / 2,
+              -this.size / 2,
+              this.size,
+              this.size,
+            );
+            confettiCtx.restore();
+          }
+        }
+
+        for (let i = 0; i < particleCount; i++) {
+          confettiArray.push(new ConfettiParticle());
+        }
+
+        let activeLoop = 180; // Limit active frame render iterations
+        function runLoop() {
+          confettiCtx.clearRect(
+            0,
+            0,
+            confettiCanvas.width,
+            confettiCanvas.height,
+          );
+          confettiArray.forEach((p) => {
+            p.update();
+            p.draw();
+          });
+          activeLoop--;
+          if (activeLoop > 0) {
+            requestAnimationFrame(runLoop);
+          } else {
+            confettiCanvas.classList.add("hidden");
+          }
+        }
+        requestAnimationFrame(runLoop);
+      }
+    </script>
+  </body>
+</html>
